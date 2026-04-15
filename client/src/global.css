@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  /* Neo-psychedelic pop-art (reference screenshot) — semantic + pop tokens */
+  --color-background: #00d4e8;
+  --color-foreground: #0a0a0a;
+  --color-muted: #e8f8fa;
+  --color-muted-foreground: #1a1a1a;
+  --color-card: #ccff00;
+  --color-card-foreground: #0a0a0a;
+  --color-primary: #ff00ff;
+  --color-primary-foreground: #0a0a0a;
+  --color-secondary: #00ffff;
+  --color-secondary-foreground: #0a0a0a;
+  --color-accent: #ff8c00;
+  --color-accent-foreground: #0a0a0a;
+  --color-success: #ccff00;
+  --color-success-foreground: #0a0a0a;
+  --color-warning: #ff8c00;
+  --color-warning-foreground: #0a0a0a;
+  --color-danger: #ff1744;
+  --color-danger-foreground: #fafafa;
+  --color-border: #000000;
+  --color-ring: #000000;
+  --color-ring-offset: #00d4e8;
+
+  --color-pop-cyan: #00ffff;
+  --color-pop-lime: #ccff00;
+  --color-pop-magenta: #ff00ff;
+  --color-pop-orange: #ff8c00;
+  --color-pop-ink: #0a0a0a;
+
+  --font-display:
+    "Bungee", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "Space Grotesk", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol";
+
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.375rem;
+  --radius-2xl: 0.5rem;
+
+  --shadow-pop: 6px 6px 0 #000000;
+  --shadow-pop-magenta: 6px 6px 0 #ff00ff;
+  --shadow-pop-pressed: 2px 2px 0 #000000;
+  --shadow-card: 8px 8px 0 #ff00ff;
+
+  --animate-question-enter: question-enter 0.25s ease-out;
+  --animate-question-enter-reduced: question-enter-reduced 0.12s ease-out;
+  --animate-pop-bg: pop-bg-pan 14s ease-in-out infinite alternate;
+
+  @keyframes question-enter {
+    from {
+      opacity: 0;
+      transform: translateY(0.375rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes question-enter-reduced {
+    from {
+      opacity: 0.85;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pop-bg-pan {
+    0% {
+      background-position:
+        0% 30%,
+        center,
+        0 0;
+    }
+    100% {
+      background-position:
+        100% 70%,
+        center,
+        48px 48px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animate-question-enter: var(--animate-question-enter-reduced);
+    --animate-pop-bg: none;
+  }
+}
+
+@layer base {
+  body {
+    @apply min-h-dvh font-sans text-foreground antialiased;
+  }
+}
+
+/* Full-viewport neon field: layered gradient + subtle stripe texture */
+@layer components {
+  .pop-bg {
+    min-height: 100dvh;
+    background-color: #00d4e8;
+    background-image:
+      radial-gradient(ellipse 140% 100% at 50% -20%, #ccff00 0%, transparent 50%),
+      radial-gradient(ellipse 120% 80% at 80% 100%, #ff00ff55 0%, transparent 45%),
+      repeating-linear-gradient(
+        118deg,
+        #00f5ff 0px,
+        #00f5ff 28px,
+        #00d4e8 28px,
+        #00d4e8 56px
+      );
+    background-size:
+      100% 100%,
+      100% 100%,
+      120px 120px;
+    background-position:
+      center,
+      center,
+      0 0;
+    animation: pop-bg-pan 14s ease-in-out infinite alternate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pop-bg {
+      animation: none;
+      background-position: center, center, 0 0;
+    }
+  }
+
+  .halftone-card {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .halftone-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 6px 6px;
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .halftone-card > * {
+    position: relative;
+    z-index: 1;
+  }
+}
